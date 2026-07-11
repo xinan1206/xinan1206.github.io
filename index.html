@@ -1,7 +1,366 @@
-<!DOCTYPE html><html>
+<!DOCTYPE html>
+<html lang="zh-CN">
 <head>
-</head><body>
-<meta charset="utf-8"><title>第一个网页</title>
-<h1>我的第一个网页</h1>
-</html>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>游戏选择</title>
+    <style>
+        /* ===== 全局重置 ===== */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        /* ===== 网页背景 ===== */
+        body {
+            background-image: url('背景.png');
+            background-size: 100% 100%;
+            background-position: center;
+            background-repeat: no-repeat;
+            background-color: #0f0f1f;
+            min-height: 100vh;
+            min-height: 100dvh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-family: 'Segoe UI', 'PingFang SC', Roboto, 'Helvetica Neue', sans-serif;
+            overflow: hidden;
+            position: relative;
+        }
+
+        /* ===== 顶部标题 ===== */
+        .page-header {
+            position: absolute;
+            top: 20px;
+            left: 50%;
+            transform: translateX(-50%);
+            z-index: 10;
+            line-height: 0;
+            pointer-events: none;
+        }
+        .page-header img {
+            display: block;
+            width: auto;
+            max-width: 90vw;
+            height: auto;
+            max-height: 320px;
+            background: transparent;
+            filter: drop-shadow(0 4px 12px rgba(0,0,0,0.5));
+        }
+
+        /* ===== 右侧按钮组（垂直居中，距离右边缘0.5cm） ===== */
+        .btn-group {
+            position: absolute;
+            top: 50%;
+            transform: translateY(-50%);
+            right: 0.5cm;            /* 距离右边缘0.5cm */
+            z-index: 20;
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+        }
+
+        .btn-group .btn-link {
+            display: block;
+            line-height: 0;
+            transition: transform 0.25s ease, filter 0.25s ease;
+            cursor: pointer;
+            border: none;
+            background: transparent;
+            padding: 0;
+            outline: none;
+            text-decoration: none;
+        }
+
+        .btn-group .btn-link img {
+            display: block;
+            width: 120px;
+            height: 120px;
+            object-fit: contain;
+            background: transparent;
+            border-radius: 12px;
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.4);
+            transition: transform 0.2s ease, box-shadow 0.2s ease;
+        }
+
+        .btn-group .btn-link:hover img {
+            transform: scale(1.05);
+            box-shadow: 0 8px 30px rgba(0, 0, 0, 0.6);
+        }
+
+        .btn-group .btn-link:active img {
+            transform: scale(0.95);
+        }
+
+        /* ===== 游戏图片容器 ===== */
+        .game-grid {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 150px;
+            padding: 20px 30px;
+            width: 100%;
+            max-width: 1200px;
+            margin: 0 auto;
+            margin-top: 300px;
+        }
+
+        .game-link {
+            display: block;
+            text-decoration: none;
+            outline: none;
+            transition: transform 0.2s ease, filter 0.2s ease;
+            cursor: pointer;
+            line-height: 0;
+        }
+
+        .game-link img {
+            display: block;
+            width: 248px;
+            height: auto;
+            max-width: 100%;
+            border-radius: 16px;
+            box-shadow: 0 10px 40px rgba(0, 0, 0, 0.45);
+            transition: box-shadow 0.3s ease, filter 0.3s ease;
+            background: transparent;
+            animation: floatBounce 1.4s ease-in-out infinite;
+            will-change: transform;
+            user-select: none;
+            -webkit-user-drag: none;
+        }
+
+        .game-link:nth-child(1) img {
+            animation-delay: 0s;
+        }
+        .game-link:nth-child(2) img {
+            animation-delay: 0.45s;
+        }
+        .game-link:nth-child(3) img {
+            animation-delay: 0.9s;
+        }
+
+        .game-link:hover img {
+            animation-play-state: paused;
+            box-shadow: 0 16px 56px rgba(0, 0, 0, 0.7);
+            filter: brightness(1.05) saturate(1.08);
+        }
+
+        .game-link:active img {
+            transform: scale(0.96);
+            transition: transform 0.08s ease;
+        }
+
+        @keyframes floatBounce {
+            0% { transform: translateY(0px); }
+            50% { transform: translateY(-14px); }
+            100% { transform: translateY(0px); }
+        }
+
+        /* ============================================================
+                   响应式适配（位置规则保持一致）
+                   ============================================================ */
+
+        @media (max-width: 1024px) {
+            .game-grid {
+                gap: 55px;
+                padding: 20px;
+                margin-top: 40px;
+            }
+            .game-link img {
+                width: 214px;
+            }
+            .page-header img {
+                max-height: 350px;
+            }
+            .btn-group {
+                right: 0.5cm;        /* 保持一致 */
+                gap: 20px;           /* 可适当调整，但保留原值 */
+            }
+            .btn-group .btn-link img {
+                width: 100px;
+                height: 100px;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .game-grid {
+                gap: 45px;
+                padding: 15px 20px;
+                flex-wrap: wrap;
+                margin-top: 30px;
+            }
+            .game-link img {
+                width: 180px;
+            }
+            .page-header {
+                top: 10px;
+            }
+            .page-header img {
+                max-height: 250px;
+            }
+            .btn-group {
+                right: 0.5cm;
+                gap: 15px;
+            }
+            .btn-group .btn-link img {
+                width: 80px;
+                height: 80px;
+            }
+            @keyframes floatBounce {
+                0% { transform: translateY(0px); }
+                50% { transform: translateY(-10px); }
+                100% { transform: translateY(0px); }
+            }
+        }
+
+        @media (max-width: 500px) {
+            .game-grid {
+                gap: 36px;
+                padding: 10px 12px;
+                flex-wrap: wrap;
+                margin-top: 20px;
+            }
+            .game-link img {
+                width: 135px;
+                border-radius: 12px;
+            }
+            .page-header img {
+                max-height: 200px;
+            }
+            .btn-group {
+                right: 0.5cm;
+                gap: 12px;
+            }
+            .btn-group .btn-link img {
+                width: 60px;
+                height: 60px;
+            }
+            @keyframes floatBounce {
+                0% { transform: translateY(0px); }
+                50% { transform: translateY(-8px); }
+                100% { transform: translateY(0px); }
+            }
+        }
+
+        @media (max-width: 380px) {
+            .game-grid {
+                gap: 32px;
+                padding: 8px 10px;
+                margin-top: 10px;
+            }
+            .game-link img {
+                width: 113px;
+                border-radius: 10px;
+            }
+            .page-header img {
+                max-height: 150px;
+            }
+            .btn-group {
+                right: 0.5cm;
+                gap: 10px;
+            }
+            .btn-group .btn-link img {
+                width: 50px;
+                height: 50px;
+            }
+            @keyframes floatBounce {
+                0% { transform: translateY(0px); }
+                50% { transform: translateY(-6px); }
+                100% { transform: translateY(0px); }
+            }
+        }
+
+        /* 触摸设备优化 */
+        @media (hover: none) {
+            .game-link:hover img {
+                animation-play-state: running;
+                box-shadow: 0 10px 40px rgba(0, 0, 0, 0.45);
+                filter: none;
+            }
+            .game-link:active img {
+                transform: scale(0.95);
+            }
+            .btn-group .btn-link:hover img {
+                transform: scale(1);
+                box-shadow: 0 4px 20px rgba(0, 0, 0, 0.4);
+            }
+            .btn-group .btn-link:active img {
+                transform: scale(0.95);
+            }
+        }
+
+        .no-background body {
+            background-color: #1a1a2e;
+        }
+
+        ::-webkit-scrollbar {
+            width: 6px;
+            height: 6px;
+        }
+        ::-webkit-scrollbar-track {
+            background: rgba(255, 255, 255, 0.06);
+        }
+        ::-webkit-scrollbar-thumb {
+            background: rgba(255, 255, 255, 0.2);
+            border-radius: 10px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: rgba(255, 255, 255, 0.35);
+        }
+    </style>
+</head>
+<body>
+
+    <!-- ===== 顶部标题 ===== -->
+    <div class="page-header">
+        <img src="沉浸式答题系统.png" alt="沉浸式答题系统">
+    </div>
+
+    <!-- ===== 右侧按钮组 ===== -->
+    <div class="btn-group">
+        <a href="下载模板.html" class="btn-link" title="下载模板">
+            <img src="下载模板.png" alt="下载模板">
+        </a>
+        <a href="生成题库.html" class="btn-link" title="生成题库">
+            <img src="生成题库.png" alt="生成题库">
+        </a>
+    </div>
+
+    <!-- ===== 三张游戏图片 ===== -->
+    <div class="game-grid">
+        <a href="../探险答题游戏/首页.html" class="game-link" title="探险答题游戏">
+            <img src="左.png" alt="探险答题游戏">
+        </a>
+        <a href="../跑酷答题游戏/首页.html" class="game-link" title="跑酷答题游戏">
+            <img src="中.png" alt="跑酷答题游戏">
+        </a>
+        <a href="../解救答题游戏/首页.html" class="game-link" title="解救答题游戏">
+            <img src="右.png" alt="解救答题游戏">
+        </a>
+    </div>
+
+    <script>
+        (function() {
+            const bgImage = new Image();
+            bgImage.src = '背景.png';
+            bgImage.onerror = function() {
+                document.body.classList.add('no-background');
+            };
+
+            if ('ontouchstart' in window) {
+                document.querySelectorAll('.game-link').forEach(link => {
+                    link.addEventListener('touchstart', function() {
+                        document.querySelectorAll('.game-link').forEach(el => {
+                            el.style.animationPlayState = 'running';
+                        });
+                    }, { passive: true });
+                });
+            }
+
+            console.log('🎮 游戏选择页面已更新（按钮位置调整：垂直居中，右边缘0.5cm）');
+        })();
+    </script>
+
 </body>
+</html>
